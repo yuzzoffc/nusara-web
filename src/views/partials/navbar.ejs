@@ -1,0 +1,10 @@
+<header class="site-header">
+  <a class="brand" href="/" aria-label="NUSARA beranda"><span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 22V10l18 12V10" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="25" r="2" fill="currentColor"/><circle cx="25" cy="25" r="2" fill="currentColor"/></svg></span><span>NUSARA</span></a>
+  <% if (isHome) { %>
+  <button class="menu-toggle" aria-label="Buka navigasi" aria-expanded="false"><span></span><span></span></button>
+  <nav class="nav-links" aria-label="Navigasi utama">
+    <a href="#fitur">Fitur</a><a href="#tentang">Tentang</a><a href="#panduan">Panduan</a><a href="#faq">FAQ</a><a href="/pages/changelog.html">Pembaruan</a>
+    <a class="nav-cta" href="#unduh">Dapatkan NUSARA <span>↗</span></a>
+  </nav>
+  <% } else { %><a class="nav-cta" href="/">Kembali ke beranda ↗</a><% } %>
+</header>
