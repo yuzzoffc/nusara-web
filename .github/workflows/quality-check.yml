@@ -1,0 +1,27 @@
+name: Website quality check
+
+on:
+  push:
+    branches: [main, "feature/**", "refactor/**"]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Build EJS website
+        run: npm run build
+      - name: Validate generated website
+        run: npm run check
